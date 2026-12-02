@@ -71,6 +71,8 @@ Run `help` to get what commands are available in the server console.
 Run the `loadsettings` command in the console to update the settings without restarting.
 Server address and port will require a server restart, but everything else should update when you run `loadsettings`.
 
+`kick <profile-id>` disconnects the matching player and rejects automatic reconnects until that profile starts a fresh session. Use `list` to find the profile ID. Relaunching the game starts a fresh session and clears the restriction when the player is admitted.
+
 ### Aviscribe
 
 [Aviscribe](https://github.com/xTektonic/Aviscribe) multiplayer support is enabled by default and uses the same address and port as the SMOO+ game server. Players create and join rooms from Aviscribe; no additional server port is required.

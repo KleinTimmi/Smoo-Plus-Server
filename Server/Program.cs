@@ -437,6 +437,13 @@ server.PacketHandler = (client, packet) => {
 }
 
 #region RegisterComands
+CommandHandler.RegisterCommand("kick", args => {
+    if (args.Length != 1 || !Guid.TryParseExact(args[0], "D", out var profileId) || profileId == Guid.Empty)
+        return "Usage: kick <profile-id>";
+
+    return server.Kick(profileId) ? $"Kicked profile {profileId:D}" : $"Profile {profileId:D} is not connected.";
+});
+
 CommandHandler.RegisterCommand("rejoin", args => {
     if (args.Length == 0)
     {
